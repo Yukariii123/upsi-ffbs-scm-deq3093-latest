@@ -959,11 +959,11 @@
         function handleLogin(e) {
             e.preventDefault();
             const u = document.getElementById('loginUsername').value.trim().toLowerCase();
-            const p = document.getElementById('loginPassword').value.trim().toLowerCase();
+            const p = document.getElementById('loginPassword').value.trim();
             const errBox = document.getElementById('loginErrorAlert');
 
             // CR-001 Hotfix: Normalize username/password casing and trim spaces for FR1 login
-            const user = AUTHORISED_USERS.find(acc => acc.username.trim().toLowerCase() === u && acc.password.trim().toLowerCase() === p);
+            const user = AUTHORISED_USERS.find(acc => acc.username.trim().toLowerCase() === u && acc.password.trim() === p);
             if (!user) {
                 errBox.textContent = 'Invalid UPSI credentials. Use the quick demo buttons below to test User or Admin roles.';
                 errBox.classList.remove('hidden');
