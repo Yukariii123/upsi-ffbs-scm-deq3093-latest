@@ -1,0 +1,33 @@
+﻿name: UPSI FFBS CI Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  verify:
+    name: Syntax & SCM Structure Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: PHP Syntax Lint Check
+        run: |
+          find app -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Verify Core Configuration Items
+        run: |
+          test -f README.md
+          test -f composer.json
+          test -d app
+          test -d docs
+          test -d tests
+          echo "All core Configuration Items verified successfully."
